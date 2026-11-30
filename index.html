@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c35">
+<meta name="description" content="Personal 12-week fitness training companion">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Training Companion</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">PERSONAL TRAINING</div><h1>Training Companion</h1></div><button id="installBtn" class="icon-button hidden" aria-label="Install app">⇩</button></header>
+<main id="appMain">
+<section id="homeView" class="view active">
+  <div class="hero"><div class="hero-top"><span id="todayLabel">Today</span><span class="pill">12-week plan</span></div><h2 id="todayTitle">Ready for your workout?</h2><p id="todaySub">Your schedule and recent training at a glance.</p><button id="todayStart" class="primary">Start today's workout</button></div>
+  <div class="grid2 metrics"><div class="metric-card"><span class="muted">This week</span><strong id="weeklyCount">0 / 4</strong><small>planned sessions logged</small></div><div class="metric-card"><span class="muted">Program</span><strong id="weekNumber">Week 1</strong><small id="programDates">12-week progression</small></div></div>
+  <h3>This week's plan</h3><div id="weekSchedule" class="schedule"></div>
+  <h3>Quick start</h3><div class="quick-grid"><button class="quick" data-start="Strength A"><b>Strength A</b><span>Monday · 30 min</span></button><button class="quick" data-start="Cardio"><b>Cardio</b><span>Wednesday · 30 min</span></button><button class="quick" data-start="Strength B"><b>Strength B</b><span>Thursday · 30 min</span></button><button class="quick" data-start="Endurance"><b>Endurance</b><span>Weekend · 40–60 min</span></button></div>
+  <div class="notice"><b>Heart-rate guidance</b><p>Keep exercise HR below your clinician-advised ceiling of 150 bpm. This app is a log, not a live monitor or medical advice. Stop if you experience concerning symptoms.</p></div>
+</section>
+<section id="workoutView" class="view">
+  <div class="section-head"><div><div class="eyebrow">SESSION LOGGER</div><h2 id="workoutHeading">Workout</h2></div><button class="secondary" id="finishWorkout">Save session</button></div>
+  <div id="strengthForm" class="hidden"></div>
+  <div id="cardioForm" class="hidden"></div>
+  <div id="timerBox" class="timer-box"><div><span class="muted">Rest timer</span><strong id="timerDisplay">01:00</strong></div><div class="timer-controls"><button class="secondary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button><select id="timerDuration"><option value="30">30 sec</option><option value="60" selected>60 sec</option><option value="90">90 sec</option><option value="120">2 min</option></select></div></div>
+</section>
+<section id="progressView" class="view"><div class="eyebrow">YOUR HISTORY</div><h2>Progress</h2><div class="grid2 metrics"><div class="metric-card"><span class="muted">Total sessions</span><strong id="totalSessions">0</strong></div><div class="metric-card"><span class="muted">This week</span><strong id="completedThisWeek">0</strong></div></div><div class="chart-card"><h3>Sessions by week</h3><div id="weeklyChart" class="chart"></div></div><div class="chart-card"><h3>Strength history</h3><label for="exerciseSelect">Exercise</label><select id="exerciseSelect"></select><div id="strengthChart" class="chart"></div></div><div class="chart-card"><h3>Cardio history</h3><div id="cardioHistory"></div></div><h3>Recent sessions</h3><div id="historyList"></div></section>
+<section id="planView" class="view"><div class="eyebrow">TRAINING PROGRAM</div><h2>12-week progression</h2><p class="muted">Use the progression as a guide. Progress only when effort, breathing, symptoms and recovery are satisfactory and consistent with your clinician's guidance.</p><div id="progressionTable" class="progression"></div><h3>Strength guidelines</h3><ul class="guidelines"><li>Start with 2 sets per exercise; generally 8–12 controlled repetitions.</li><li>Keep about 2–3 repetitions in reserve; avoid failure and maximal lifting.</li><li>Exhale during exertion; avoid breath-holding.</li><li>Increase load only in small steps when form and recovery are good.</li><li>Repeat or reduce a session if recovery is poor.</li></ul><div class="notice"><b>Safety</b><p>Stop exercising and seek medical assessment for chest discomfort, unusual breathlessness, dizziness/faintness, sustained palpitations, or new concerning symptoms. Seek emergency care for severe or urgent symptoms.</p></div></section>
+<section id="settingsView" class="view"><div class="eyebrow">DATA & PREFERENCES</div><h2>Settings</h2><div class="chart-card"><h3>Data backup</h3><p class="muted">Your training data is saved in this browser on this device. Export a backup periodically.</p><button class="primary full" id="exportBtn">Export backup (JSON)</button><button class="secondary full spaced" id="csvBtn">Export session log (CSV)</button><label class="file-label spaced">Restore backup<input id="importFile" type="file" accept="application/json,.json"></label></div><div class="chart-card"><h3>Program start date</h3><label for="startDate">Choose date used to calculate week number</label><input type="date" id="startDate"><button class="secondary full spaced" id="saveStart">Save start date</button></div><div class="chart-card"><h3>Data storage</h3><p id="storageStatus" class="muted">Local storage enabled.</p><button class="danger full" id="clearData">Delete all training records</button></div><p class="muted small">No account or cloud sync is configured in this version. Back up your records to move them to another device.</p></section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-view="homeView"><span>⌂</span>Home</button><button class="nav-item" data-view="workoutView"><span>＋</span>Log</button><button class="nav-item" data-view="progressView"><span>▥</span>Progress</button><button class="nav-item" data-view="planView"><span>▤</span>Plan</button><button class="nav-item" data-view="settingsView"><span>⚙</span>Settings</button></nav>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
