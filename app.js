@@ -15,7 +15,7 @@ function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(data));return
 function isoToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function parseDate(s){return new Date(`${s}T12:00:00`)}
 function weekOf(date){let start=data.startDate?parseDate(data.startDate):parseDate(isoToday());let target=parseDate(date);return Math.max(1,Math.min(12,Math.floor((target-start)/(7*86400000))+1))}
-function thisWeekStart(){let d=parseDate(isoToday());let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
+function thisWeekStart(){let d=parseDate(isoToday());let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function logsThisWeek(){const start=thisWeekStart();let end=parseDate(start);end.setDate(end.getDate()+7);return data.logs.filter(l=>l.date>=start&&l.date<end)}
 function byType(type){return data.logs.filter(l=>l.type===type).sort((a,b)=>b.date.localeCompare(a.date))}
 function prevExercise(ex,type){for(const l of byType(type)){if(l.exercises?.[ex]?.length)return l.exercises[ex]}return null}
