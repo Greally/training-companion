@@ -16,7 +16,7 @@ function isoToday(){const d=new Date();return `${d.getFullYear()}-${String(d.get
 function parseDate(s){return new Date(`${s}T12:00:00`)}
 function weekOf(date){let start=data.startDate?parseDate(data.startDate):parseDate(isoToday());let target=parseDate(date);return Math.max(1,Math.min(12,Math.floor((target-start)/(7*86400000))+1))}
 function thisWeekStart(){let d=parseDate(isoToday());let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function logsThisWeek(){const start=thisWeekStart();let end=parseDate(start);end.setDate(end.getDate()+7);return data.logs.filter(l=>l.date>=start&&l.date<end)}
+function logsThisWeek(){const start=thisWeekStart();let end=parseDate(start);end.setDate(end.getDate()+7);const endStr=`${end.getFullYear()}-${String(end.getMonth()+1).padStart(2,'0')}-${String(end.getDate()).padStart(2,'0')}`;return data.logs.filter(l=>l.date>=start&&l.date<endStr)}
 function byType(type){return data.logs.filter(l=>l.type===type).sort((a,b)=>b.date.localeCompare(a.date))}
 function prevExercise(ex,type){for(const l of byType(type)){if(l.exercises?.[ex]?.length)return l.exercises[ex]}return null}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
